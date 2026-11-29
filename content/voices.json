@@ -1,0 +1,53 @@
+{
+  "monkey": {
+    "enemies": ["cannonball-monkey", "hopping-monkey"],
+    "bosses": ["monkey-man"],
+    "first": [20, 60],
+    "every": [150, 330],
+    "bossEvery": [90, 200],
+    "clips": [
+      {"file": "sounds/voices/monkey/ooh-ooh-ah-ah.mp3", "volume": 0.55},
+      {"file": "sounds/voices/monkey/chatter.mp3", "volume": 0.55},
+      {"file": "sounds/voices/monkey/shriek.mp3", "volume": 0.55},
+      {"file": "sounds/voices/monkey/hoots.mp3", "volume": 0.55},
+      {"file": "sounds/voices/monkey/prank-laugh.mp3", "volume": 0.55},
+      {"file": "sounds/voices/monkey/ape-grunt.mp3", "volume": 0.55},
+      {"file": "sounds/voices/monkey/squeak.mp3", "volume": 0.55},
+      {"file": "sounds/voices/monkey/howl.mp3", "volume": 0.55}
+    ]
+  },
+  "pig": {
+    "enemies": ["piglet"],
+    "bosses": ["head-hog"],
+    "first": [20, 60],
+    "every": [150, 330],
+    "bossEvery": [90, 200],
+    "clips": [
+      {"file": "sounds/voices/pig/short-squeal.mp3", "volume": 0.55},
+      {"file": "sounds/voices/pig/startled.mp3", "volume": 0.55},
+      {"file": "sounds/voices/pig/squeal-oink.mp3", "volume": 0.55},
+      {"file": "sounds/voices/pig/piglets.mp3", "volume": 0.55},
+      {"file": "sounds/voices/pig/hog-grunt.mp3", "volume": 0.55},
+      {"file": "sounds/voices/pig/wobble.mp3", "volume": 0.55},
+      {"file": "sounds/voices/pig/angry.mp3", "volume": 0.55},
+      {"file": "sounds/voices/pig/happy.mp3", "volume": 0.55}
+    ]
+  },
+  "blarnit": {
+    "enemies": [],
+    "bosses": ["bobby-hill"],
+    "hit": 0.4,
+    "clips": [
+      {"file": "sounds/voices/blarnit/blarnit.mp3", "volume": 0.9}
+    ]
+  },
+  "kavochi": {
+    "enemies": ["thomas-kavochi"],
+    "bosses": [],
+    "first": [1, 1],
+    "once": true,
+    "clips": [
+      {"file": "sounds/voices/kavochi/higher-pitch-stuff.mp3", "volume": 0.7}
+    ]
+  }
+}

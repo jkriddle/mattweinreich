@@ -1,0 +1,93 @@
+{
+  "title": {
+    "picture": "title",
+    "file": "cutscenes/title.png",
+    "intro": {
+      "videos": ["cutscenes/title-intro.webm", "cutscenes/title-intro.mp4"],
+      "start": "cutscenes/title-start.png",
+      "y": 98,
+      "swapAt": 5.03,
+      "loop": { "sheet": "cutscenes/title-loop.png", "width": 512, "height": 286, "frames": 36, "frameRate": 14.2857, "first": 28 }
+    }
+  },
+  "speakers": {
+    "MATT": "#ffd23f",
+    "THE GOVERNMENT": "#5ab4ff",
+    "MONKEY MAN": "#ff9f43",
+    "BOBBY HILL": "#6bd66b",
+    "HEAD HOG": "#ff7eb6"
+  },
+  "cutscenes": {
+    "opening": [
+      {
+        "picture": "opening-phone",
+        "file": "cutscenes/opening-phone.png", "videos": ["cutscenes/opening-phone.webm", "cutscenes/opening-phone.mp4"],
+        "lines": [
+          "THE GOVERNMENT: MR. WEINERICHE, THE RUSSIANS HAVE STOLEN A RADAR ENGINEERING PLAN! WE NEED YOU TO GET IT BACK.",
+          "MATT: OKAY, I WILL DO WHAT I CAN, BUT IT WON'T BE EASY.",
+          "THE GOVERNMENT: WHY NOT?",
+          "MATT: MY COUSINS ARE VISITING. IT'S A SATURDAY. THEY'RE GOING TO DO WHATEVER THEY CAN TO MAKE MY LIFE DIFFICULT.",
+          "THE GOVERNMENT: WHY?",
+          "MATT: BECAUSE THAT'S WHAT THEY DO."
+        ]
+      }
+    ],
+    "after-level-1": [
+      {
+        "picture": "after-1-phone",
+        "file": "cutscenes/after-1-phone.png", "videos": ["cutscenes/after-1-phone.webm", "cutscenes/after-1-phone.mp4"],
+        "lines": [
+          "THE GOVERNMENT: THE PLANS WERE IN A BRIEFCASE WITH A TRACKING DEVICE.",
+          "RIGHT NOW THE SIGNAL SHOWS IT AT A PLACE CALLED RIDDLE LANE, IN PASADENA.",
+          "BE CAREFUL. THERE ARE REPORTS OF SUPER DUPER KALUKANUKA WAVES."
+        ]
+      },
+      { "picture": "after-1-closeup", "file": "cutscenes/after-1-closeup.png", "videos": ["cutscenes/after-1-closeup.webm", "cutscenes/after-1-closeup.mp4"], "lines": ["MATT: RIDDLE LANE?! OH NO..."] }
+    ],
+    "after-level-2": [
+      {
+        "picture": "after-2-monkey-man",
+        "file": "cutscenes/after-2-monkey-man.png", "videos": ["cutscenes/after-2-monkey-man.webm", "cutscenes/after-2-monkey-man.mp4"],
+        "lines": [
+          "MATT: JOSH! GET DOWN FROM THAT TREE.",
+          "MONKEY MAN: MATT LOVES MONKEYS.",
+          "MATT: WHERE IS THE BRIEFCASE?",
+          "MONKEY MAN: WYATT TOOK IT TO THE BASEMENT.",
+          "MATT: WHY DID YOU TAKE THE BRIEFCASE?",
+          "MONKEY MAN: TO PUT A ROTTEN BANANA IN IT OF COURSE."
+        ]
+      }
+    ],
+    "after-level-3": [
+      {
+        "picture": "after-3-bobby-hill",
+        "file": "cutscenes/after-3-bobby-hill.png", "videos": ["cutscenes/after-3-bobby-hill.webm", "cutscenes/after-3-bobby-hill.mp4"],
+        "lines": [
+          "BOBBY HILL: THAT'S MY MOON PIE!",
+          "MATT: DANG IT, WYATT. JUST GIVE ME THE BRIEFCASE AND YOU CAN HAVE YOUR STUPID MOON PIES.",
+          "BOBBY HILL: AARON TOOK THE BRIEFCASE. HE NEEDED IT FOR THE PIGS."
+        ]
+      }
+    ],
+    "after-level-4": [
+      {
+        "picture": "after-4-head-hog",
+        "file": "cutscenes/after-4-head-hog.png", "videos": ["cutscenes/after-4-head-hog.webm", "cutscenes/after-4-head-hog.mp4"],
+        "lines": [
+          "MATT: AARON! WHERE IS THE BRIEFCASE?",
+          "HEAD HOG: SOME RUSSIAN GUY TRADED ME A PIG FOR IT.",
+          "HEAD HOG: HE WENT TO THE AIRPLANE HANGAR.",
+          "MATT: YOU TRADED RADAR PLANS FOR A PIG?!?",
+          "HEAD HOG: YES, AND I GOT THE BETTER END OF THE DEAL!"
+        ]
+      }
+    ],
+    "ending": [
+      { "picture": "ending-plans", "file": "cutscenes/ending-plans.png", "videos": ["cutscenes/ending-plans.webm", "cutscenes/ending-plans.mp4"], "lines": ["MATT: I GOT THE PLANS BACK!",
+        "THE GOVERNMENT: GREAT WORK, MATT. BRING THEM HOME."] },
+      { "picture": "ending-plans-fire", "file": "cutscenes/ending-plans-fire.png", "videos": ["cutscenes/ending-plans-fire.webm", "cutscenes/ending-plans-fire.mp4"], "lines": ["THEN THE PLANS CAUGHT FIRE.",
+        "MATT: OH NO."] },
+      { "picture": "ending-matt-fire", "file": "cutscenes/ending-matt-fire.png", "videos": ["cutscenes/ending-matt-fire.webm", "cutscenes/ending-matt-fire.mp4"], "lines": [] }
+    ]
+  }
+}

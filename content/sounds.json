@@ -1,0 +1,31 @@
+{
+  "sfx": {
+    "jump": { "file": "sounds/sfx/jump.mp3", "volume": 0.6 },
+    "throw": { "file": "sounds/sfx/throw.mp3", "volume": 0.4 },
+    "onion-hit": { "file": "sounds/sfx/onion-hit.mp3", "volume": 0.6 },
+    "matt-hurt": { "files": ["sounds/sfx/matt-hurt-1.mp3", "sounds/sfx/matt-hurt-2.mp3", "sounds/sfx/matt-hurt-3.mp3", "sounds/sfx/matt-hurt-4.mp3"], "volume": 0.48 },
+    "matt-dies": { "file": "sounds/sfx/matt-dies.mp3", "volume": 0.8 },
+    "enemy-beaten": { "file": "sounds/sfx/enemy-beaten.mp3", "volume": 0.6 },
+    "item": { "file": "sounds/sfx/item.mp3", "volume": 0.6 },
+    "boss-beaten": { "file": "sounds/sfx/boss-beaten.mp3", "volume": 0.8 },
+    "pause": { "file": "sounds/sfx/pause.mp3", "volume": 0.6 },
+    "blast": { "file": "sounds/sfx/blast.mp3", "volume": 0.8 },
+    "boss-hit": { "file": "sounds/sfx/boss-hit.mp3", "volume": 0.7 },
+    "sigh": { "file": "sounds/sfx/sigh.mp3", "volume": 0.7 },
+    "big-boom": { "file": "sounds/sfx/big-boom.mp3", "volume": 1 }
+  },
+  "music": {
+    "title": { "file": "sounds/music/title.mp3", "volume": 0.45 },
+    "level-1": { "file": "sounds/music/level-1.mp3", "volume": 0.4 },
+    "level-2": { "file": "sounds/music/level-2.mp3", "volume": 0.4 },
+    "level-3": { "file": "sounds/music/level-3.mp3", "volume": 0.4 },
+    "level-4": { "file": "sounds/music/level-4.mp3", "volume": 0.4 },
+    "level-5": { "file": "sounds/music/level-5.mp3", "volume": 0.4 },
+    "boss": { "file": "sounds/music/boss.mp3", "volume": 0.45 },
+    "final-boss": { "file": "sounds/music/final-boss.mp3", "volume": 0.45 },
+    "continue": { "file": "sounds/music/continue.mp3", "volume": 0.45 },
+    "cutscene": { "file": "sounds/music/cutscene.mp3", "volume": 0.45 },
+    "ending": { "file": "sounds/music/ending.mp3", "volume": 0.45 },
+    "test": { "file": "sounds/music/test-loop.mp3", "volume": 0.5 }
+  }
+}

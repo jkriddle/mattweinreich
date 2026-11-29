@@ -1,127 +1,466 @@
-
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="">
-    <meta name="author" content="">
-    <link rel="shortcut icon" href="favicon.png">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matt's Mattical Quest | Now Available, Unfortunately</title>
+  <meta name="description" content="The long-awaited sequel to Matt Launch. Thirteen years in the making. Free, which is about right.">
+  <meta property="og:title" content="Matt's Mattical Quest">
+  <meta property="og:description" content="The sequel nobody asked for. Free to play, which is about right.">
+  <meta property="og:image" content="https://www.mattweinreich.com/promo/title-poster.jpg">
+  <link rel="icon" href="promo/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #140b26;
+      --plum: #241040;
+      --violet: #3b1d63;
+      --sunset: #ff7a1a;
+      --gold: #ffd60a;
+      --pink: #ff4d8d;
+      --cream: #fff4e0;
+      --muted: #b9a8d6;
+      --display: 'Bungee', 'Arial Black', sans-serif;
+      --body: 'Bricolage Grotesque', Georgia, sans-serif;
+      --pixel: 'Press Start 2P', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--night);
+      color: var(--cream);
+      font-family: var(--body);
+      font-size: 18px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      cursor: url(promo/cursor.png) 24 24, auto;
+    }
+    a, button, summary, .clickable { cursor: url(promo/cursor-hover.png) 28 28, pointer; }
+    img, video { display: block; max-width: 100%; }
 
-    <title>Matt Launch</title>
+    /* Film grain over everything, for that expensive look we could not afford. */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .07;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-    <!-- Bootstrap core CSS -->
-    <link href="css/bootstrap.css" rel="stylesheet">
+    .wrap { width: min(1180px, 100% - 48px); margin-inline: auto; }
+    .pixel { font-family: var(--pixel); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 
-    <!-- Just for debugging purposes. Don't actually copy this line! -->
-    <!--[if lt IE 9]><script src="js/ie8-responsive-file-warning.js"></script><![endif]-->
+    /* ---------- Nav ---------- */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      background: rgba(20, 11, 38, .72);
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+    }
+    nav .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--cream); text-decoration: none; font-family: var(--display); font-size: 15px; }
+    .brand img { width: 36px; height: 36px; }
+    nav ul { display: flex; gap: 26px; list-style: none; margin-left: auto; }
+    nav ul a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; transition: color .2s; }
+    nav ul a:hover { color: var(--gold); }
 
-    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!--[if lt IE 9]>
-      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
-    <![endif]-->
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px; white-space: nowrap;
+      font-family: var(--display); font-size: 17px; text-decoration: none; border: 0;
+      padding: 16px 28px; border-radius: 14px; color: var(--night);
+      background: linear-gradient(180deg, var(--gold), #ffb000);
+      box-shadow: 0 6px 0 #b86b00, 0 18px 40px -10px rgba(255, 170, 0, .6);
+      transition: transform .12s, box-shadow .12s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 0 #b86b00, 0 24px 50px -10px rgba(255, 170, 0, .75); }
+    .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #b86b00, 0 10px 30px -10px rgba(255, 170, 0, .6); }
+    .btn.small { font-size: 13px; padding: 10px 18px; border-radius: 10px; box-shadow: 0 4px 0 #b86b00; }
+    .btn.ghost {
+      background: transparent; color: var(--cream);
+      box-shadow: inset 0 0 0 2px rgba(255, 244, 224, .35);
+    }
+    .btn.ghost:hover { box-shadow: inset 0 0 0 2px var(--cream); }
 
-    <!-- Custom styles for this template -->
-    <link href="css/carousel.css" rel="stylesheet">
-  </head>
-<!-- NAVBAR
-================================================== -->
-  <body>
+    /* ---------- Hero ---------- */
+    .hero { position: relative; padding: 90px 0 120px; isolation: isolate; }
+    .hero::before {
+      content: ''; position: absolute; inset: -20% -10% 0; z-index: -1;
+      background:
+        radial-gradient(60% 50% at 75% 40%, rgba(255, 122, 26, .35), transparent 70%),
+        radial-gradient(40% 40% at 15% 20%, rgba(255, 77, 141, .25), transparent 70%),
+        radial-gradient(70% 60% at 50% 100%, var(--violet), transparent 70%);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; color: var(--gold);
+      padding: 8px 14px; border-radius: 999px; background: rgba(255, 214, 10, .08);
+      border: 1px solid rgba(255, 214, 10, .25); margin-bottom: 26px;
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); animation: blink 1.2s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    h1 {
+      font-family: var(--display); font-weight: 400; line-height: .95;
+      font-size: clamp(48px, 7vw, 92px); letter-spacing: -.01em;
+      background: linear-gradient(180deg, var(--cream) 30%, var(--gold) 70%, var(--sunset));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .35));
+    }
+    .subtitle { font-weight: 800; font-size: clamp(17px, 1.6vw, 21px); color: var(--pink); margin: 18px 0 22px; text-transform: uppercase; letter-spacing: .04em; }
+    .lede { color: var(--muted); max-width: 30em; margin-bottom: 36px; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .fine { margin-top: 18px; font-size: 13px; color: rgba(185, 168, 214, .7); }
 
-  	<header class="header">
-  		<img src="img/matt.png" alt="" />
+    .screen {
+      position: relative; border-radius: 22px; padding: 12px;
+      background: linear-gradient(145deg, #3a2a5c, #160c2a);
+      box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08), 0 0 120px -20px rgba(255, 122, 26, .45);
+      transform: perspective(1400px) rotateY(-9deg) rotateX(3deg);
+      transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+    }
+    .screen:hover { transform: perspective(1400px) rotateY(0) rotateX(0); }
+    .screen video { width: 100%; border-radius: 12px; image-rendering: pixelated; aspect-ratio: 512 / 286; object-fit: cover; }
+    .sticker {
+      position: absolute; right: -18px; top: -26px; width: 116px; height: 116px; border-radius: 50%;
+      display: grid; place-items: center; text-align: center; padding: 14px;
+      background: var(--pink); color: var(--cream); font-family: var(--display); font-size: 13px; line-height: 1.1;
+      transform: rotate(12deg); box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+      animation: wobble 4s ease-in-out infinite;
+    }
+    @keyframes wobble { 50% { transform: rotate(4deg) scale(1.05); } }
 
-  		<h1>Matt Launch</h1>
-      <h2>The Game</h2>
+    /* ---------- Press marquee ---------- */
+    .press { border-block: 1px solid rgba(255, 255, 255, .08); background: rgba(0, 0, 0, .25); overflow: hidden; padding: 26px 0; }
+    .track { display: flex; gap: 64px; width: max-content; animation: scroll 60s linear infinite; }
+    .press:hover .track { animation-play-state: paused; }
+    @keyframes scroll { to { transform: translateX(-50%); } }
+    .quote { display: flex; align-items: baseline; gap: 14px; white-space: nowrap; }
+    .quote q { font-weight: 800; font-size: 20px; }
+    .quote span { color: var(--gold); }
+    .stars { color: var(--sunset); letter-spacing: 2px; }
 
-  		<div class="actions">
-  			<a class="btn btn-large btn-success" href="https://drive.google.com/uc?export=download&id=0B1W7JFqI62YzZlhSeE5GSVBmWjg">Windows Download</a>
-  			<a class="btn btn-large btn-primary" href="play/web.html">Play Online</a>
-  		</div>
-  	</header>
+    /* ---------- Sections ---------- */
+    section { padding: 120px 0; }
+    .kicker { color: var(--sunset); margin-bottom: 16px; display: block; }
+    h2 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.5vw, 58px); line-height: 1; margin-bottom: 20px; }
+    .intro { color: var(--muted); max-width: 36em; margin-bottom: 56px; font-size: 20px; }
 
-    <!-- Marketing messaging and featurettes
-    ================================================== -->
-    <!-- Wrap the rest of the page in another container to center all the content. -->
+    .legacy .wrap {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: center;
+      padding: 40px; border-radius: 28px;
+      background: linear-gradient(120deg, rgba(255, 77, 141, .12), rgba(255, 122, 26, .08));
+      border: 1px solid rgba(255, 77, 141, .25);
+    }
+    .legacy section, .legacy { padding: 0; }
+    .legacy img { width: 120px; border-radius: 50%; }
+    .legacy h3 { font-family: var(--display); font-weight: 400; font-size: 26px; margin-bottom: 6px; }
+    .legacy p { color: var(--muted); }
 
-    <div class="container marketing">
+    .bento { display: grid; grid-template-columns: repeat(6, 1fr); gap: 20px; }
+    .card {
+      position: relative; overflow: hidden; border-radius: 24px; padding: 34px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+      border: 1px solid rgba(255, 255, 255, .08);
+      transition: transform .3s, border-color .3s;
+    }
+    .card:hover { transform: translateY(-6px); border-color: rgba(255, 214, 10, .4); }
+    .card .num { font-family: var(--display); font-size: 96px; line-height: .8; color: var(--gold); margin-bottom: 18px; }
+    .card h3 { font-family: var(--display); font-weight: 400; font-size: 22px; margin-bottom: 10px; line-height: 1.15; }
+    .card p { color: var(--muted); font-size: 16px; }
+    .card .icon { font-size: 40px; margin-bottom: 16px; }
+    .c3 { grid-column: span 3; } .c2 { grid-column: span 2; } .c4 { grid-column: span 4; }
+    .card.hot { background: linear-gradient(150deg, var(--sunset), var(--pink)); border: 0; }
+    .card.hot p { color: rgba(255, 244, 224, .9); }
+    .card.hot .num { color: var(--cream); }
 
-      <!-- Three columns of text below the carousel -->
-      <div class="row">
-        <div class="col-lg-4">
-          <h2>&ldquo;Absolutely terrible.&rdquo;</h2>
-          <img src="img/ign-logo.png" class="logo" alt="IGN" />
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
-          <h2>&ldquo;What...what even is this?&rdquo;</h2>
-          <img src="img/gamespot-logo.png" class="logo" alt="Gamespot" />
-        </div><!-- /.col-lg-4 -->
-        <div class="col-lg-4">
-          <h2>&ldquo;Negative 5 stars.&rdquo;</h2>
-          <img src="img/metacritic-logo.gif" class="logo" alt="Gamespot" />
-        </div><!-- /.col-lg-4 -->
-      </div><!-- /.row -->
+    /* Matt running across the page, because the art budget had to go somewhere. */
+    .runway { position: relative; height: 110px; overflow: hidden; border-bottom: 4px solid var(--violet); }
+    .runner {
+      position: absolute; bottom: 0; left: 0; width: 96px; height: 96px;
+      background: url(promo/matt-run.png) 0 0 / 576px 96px; image-rendering: pixelated;
+      animation: frames .5s steps(6) infinite, cross 9s linear infinite;
+    }
+    @keyframes frames { to { background-position: -576px 0; } }
+    @keyframes cross { from { transform: translateX(-120px); } to { transform: translateX(100vw); } }
 
+    .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .shot { position: relative; aspect-ratio: 16 / 10; border-radius: 18px; overflow: hidden; background: #000; }
+    .shot::before {
+      content: ''; position: absolute; inset: -30px; filter: blur(22px) saturate(1.4);
+      background: url(promo/title-poster.jpg) var(--pos, center) / 260% auto;
+    }
+    .stamp {
+      position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px;
+    }
+    .stamp b {
+      font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--pink);
+      border: 4px solid var(--pink); border-radius: 8px; padding: 6px 14px; transform: rotate(-8deg);
+      background: rgba(20, 11, 38, .55);
+    }
+    .shot figcaption { position: absolute; left: 16px; bottom: 14px; font-size: 14px; color: var(--cream); text-shadow: 0 2px 6px #000; }
 
-      <!-- START THE FEATURETTES -->
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .spec { border-radius: 24px; padding: 34px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
+    .spec h3 { font-family: var(--display); font-weight: 400; font-size: 20px; margin-bottom: 18px; color: var(--gold); }
+    .spec dl { display: grid; grid-template-columns: 9em 1fr; gap: 12px 18px; }
+    .spec dt { color: var(--muted); font-size: 15px; }
+    .spec dd { font-weight: 600; }
 
-      <hr class="featurette-divider">
+    .faq { max-width: 820px; }
+    details { border-bottom: 1px solid rgba(255, 255, 255, .1); padding: 22px 0; }
+    summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; font-weight: 800; font-size: 21px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-family: var(--display); color: var(--gold); transition: transform .25s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--muted); margin-top: 12px; max-width: 40em; }
 
-      <div class="row featurette">
-        <div class="col-md-7">
-          <h2 class="featurette-heading">Unique Gameplay. <span class="text-muted">You've never experienced anything like it.</span></h2>
-          <p class="lead">Multiple levels that will turn your brain into slush. An imperfect control scheme that makes you want to smash your face through your monitor.</p>
-        </div>
-        <div class="col-md-5">
-          <img class="featurette-image img-responsive" src="img/screen1.jpg" alt="" />
-        </div>
+    .final { text-align: center; position: relative; isolation: isolate; }
+    .final::before {
+      content: ''; position: absolute; inset: 0; z-index: -1;
+      background: radial-gradient(50% 60% at 50% 60%, rgba(255, 122, 26, .3), transparent 70%);
+    }
+    .final img { width: 150px; margin: 0 auto 30px; animation: bob 2.4s ease-in-out infinite; }
+    @keyframes bob { 50% { transform: translateY(-14px) rotate(-6deg); } }
+    .final h2 { font-size: clamp(40px, 6vw, 80px); }
+    .final .intro { margin-inline: auto; }
+    .rating {
+      display: inline-grid; grid-template-columns: auto auto; gap: 14px; align-items: center; text-align: left;
+      margin-top: 44px; padding: 10px 16px 10px 10px; border-radius: 8px; background: var(--cream); color: var(--night);
+    }
+    .rating b { font-family: var(--display); font-size: 40px; background: var(--night); color: var(--cream); border-radius: 4px; padding: 4px 12px; }
+    .rating span { font-size: 13px; font-weight: 600; line-height: 1.3; }
+
+    footer { padding: 40px 0 60px; border-top: 1px solid rgba(255, 255, 255, .08); color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }
+    footer a { color: var(--cream); }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 30px; z-index: 60; transform: translate(-50%, calc(100% + 60px));
+      background: var(--cream); color: var(--night); font-weight: 800; padding: 14px 22px; border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, .4); transition: transform .35s cubic-bezier(.2, .9, .3, 1.3);
+    }
+    .toast.show { transform: translate(-50%, 0); }
+
+    /* Sections slide in once, on first sight. */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s cubic-bezier(.2, .8, .2, 1); }
+    .reveal.seen { opacity: 1; transform: none; }
+
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      nav .btn { margin-left: auto; }
+      .hero { padding-top: 50px; }
+      .hero .wrap, .specs, .legacy .wrap { grid-template-columns: 1fr; }
+      .screen { transform: none; }
+      .sticker { width: 92px; height: 92px; font-size: 11px; right: -6px; }
+      .bento { grid-template-columns: 1fr; }
+      .c2, .c3, .c4 { grid-column: auto; }
+      .shots { grid-template-columns: 1fr; }
+      section { padding: 80px 0; }
+      .legacy .wrap { text-align: center; justify-items: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="promo/matt-head.png" alt="">Monkeys &amp; Monkeys</a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#screenshots">Screenshots</a></li>
+      <li><a href="#specs">Specs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn small" href="play.html">Play Now</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow pixel"><span class="dot"></span> Out now. Sorry.</div>
+      <h1>Matt's Mattical Quest</h1>
+      <p class="subtitle">The Search for the Lost Radar Plans of Tubba Flubba Monkeys Incorporated</p>
+      <p class="lede">The long-awaited sequel to <a href="mattlaunch.html" style="color:var(--cream)">Matt Launch</a>. Thirteen years in development. Most of those years were spent not developing it. Now playable in your browser, whether you asked for it or not.</p>
+      <div class="ctas">
+        <a class="btn" href="play.html">&#9654; Play Free*</a>
+        <button class="btn ghost" id="trailer">Watch Trailer</button>
       </div>
+      <p class="fine">*It's worth exactly that.</p>
+    </div>
+    <div class="screen">
+      <video autoplay muted loop playsinline poster="promo/title-poster.jpg">
+        <source src="promo/title-loop.webm" type="video/webm">
+        <source src="promo/title-loop.mp4" type="video/mp4">
+      </video>
+      <div class="sticker">Now with a tuba</div>
+    </div>
+  </div>
+</header>
 
-      <hr class="featurette-divider">
+<div class="press" aria-label="Reviews">
+  <div class="track" id="track">
+    <div class="quote"><q>I played it so you don't have to. Please don't.</q><span>Gamer Monthly Weekly</span></div>
+    <div class="quote"><span class="stars">&#9733;&#9734;&#9734;&#9734;&#9734;</span><q>One star, and that star is for effort.</q><span>A Guy Named Doug</span></div>
+    <div class="quote"><q>It runs in a browser. That's the nicest thing I can say.</q><span>The Internet Daily Times</span></div>
+    <div class="quote"><q>My son made me play this.</q><span>Somebody's Mom</span></div>
+    <div class="quote"><q>Technically a video game.</q><span>Video Game Facts Quarterly</span></div>
+    <div class="quote"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Five stars. I am Matt.</q><span>Matt</span></div>
+    <div class="quote"><q>Worse than the first one, somehow.</q><span>Uncle Steve's Review Corner</span></div>
+  </div>
+</div>
 
-      <div class="row featurette">
-        <div class="col-md-5">
-          <img class="featurette-image img-responsive" src="img/screen2.jpg" alt="" />
-        </div>
-        <div class="col-md-7">
-          <h2 class="featurette-heading">Revolutionary Graphics. <span class="text-muted">See for yourself.</span></h2>
-          <p class="lead">Graphics engine that parallels the unforgettable Superman 64. Feel the heat from your graphics card as it struggles to keep up with the incredible 3D environment.</p>
-        </div>
+<section id="features">
+  <div class="wrap">
+    <span class="kicker pixel">Features</span>
+    <h2 class="reveal">Everything you could want.<br>Within reason.</h2>
+    <p class="intro reveal">We put in every feature our two weekends allowed. Then we found a third weekend.</p>
+    <div class="bento">
+      <article class="card hot c2 reveal">
+        <div class="num">5</div>
+        <h3>Whole Levels</h3>
+        <p>That is one more than four. We had an accountant check.</p>
+      </article>
+      <article class="card c4 reveal">
+        <div class="icon">&#128081;</div>
+        <h3>Bosses. Real ones.</h3>
+        <p>There are bosses. We can't tell you who they are. Our lawyers advised against it, and we don't even have lawyers. You'll know them when they hit you.</p>
+      </article>
+      <article class="card c3 reveal">
+        <div class="icon">&#127918;</div>
+        <h3>Plays on Anything</h3>
+        <p>Controller, keyboard or your phone. Your fridge too, if it has a browser. We did not test the fridge.</p>
+      </article>
+      <article class="card c3 reveal">
+        <div class="icon">&#9854;&#65039;</div>
+        <h3>Unlimited Continues</h3>
+        <p>We have seen you play. This felt like the kind thing to do.</p>
+      </article>
+      <article class="card c4 reveal">
+        <div class="icon">&#128126;</div>
+        <h3>Authentic 8-Bit Feel</h3>
+        <p>Like the classic games you loved as a kid, except we made it. Every pixel placed by hand, or by something with hands, or by something that has heard of hands.</p>
+      </article>
+      <article class="card hot c2 reveal">
+        <div class="num">1</div>
+        <h3>Story</h3>
+        <p>It has a beginning, a middle and an end. In that order, mostly.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="runway" aria-hidden="true"><div class="runner"></div></div>
+
+<section id="screenshots">
+  <div class="wrap">
+    <span class="kicker pixel">Screenshots</span>
+    <h2 class="reveal">See it for yourself.<br>Actually, don't.</h2>
+    <p class="intro reveal">Our marketing team reviewed the screenshots and asked us to hold them back. Some for spoilers. Most for our reputation.</p>
+    <div class="shots">
+      <figure class="shot reveal" style="--pos: 20% 70%"><div class="stamp"><b>Spoilers</b></div><figcaption>Level 2, probably</figcaption></figure>
+      <figure class="shot reveal" style="--pos: 55% 40%"><div class="stamp"><b>Classified</b></div><figcaption>Someone you will not expect</figcaption></figure>
+      <figure class="shot reveal" style="--pos: 85% 80%"><div class="stamp"><b>Too Much</b></div><figcaption>We regret this one</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="legacy">
+  <div class="wrap reveal">
+    <img src="img/matt.png" alt="Matt Launch">
+    <div>
+      <span class="kicker pixel">From the studio that brought you</span>
+      <h3>Matt Launch (2013)</h3>
+      <p>The game critics called "absolutely terrible." We took that personally, and then took thirteen years. Monkeys &amp; Monkeys was formerly known as Monkey Butt Studios. We grew up. A little.</p>
+    </div>
+    <a class="btn ghost" href="mattlaunch.html">Visit the Classic</a>
+  </div>
+</section>
+
+<section id="specs">
+  <div class="wrap">
+    <span class="kicker pixel">System Requirements</span>
+    <h2 class="reveal">Will it run?</h2>
+    <p class="intro reveal">Probably. It's a website.</p>
+    <div class="specs">
+      <div class="spec reveal">
+        <h3>Minimum</h3>
+        <dl>
+          <dt>OS</dt><dd>Any of them</dd>
+          <dt>Processor</dt><dd>Yes</dd>
+          <dt>Memory</dt><dd>Some</dd>
+          <dt>Graphics</dt><dd>Pixels</dd>
+          <dt>Storage</dt><dd>None, it's a website</dd>
+          <dt>Patience</dt><dd>A lot</dd>
+        </dl>
       </div>
-
-      <hr class="featurette-divider">
-
-      <div class="row featurette">
-        <div class="col-md-7">
-          <h2 class="featurette-heading">Government Quality. <span class="text-muted">Unmatched.</span></h2>
-          <p class="lead">Developed using the same testing standards used by the HHS for the Affordable Care system. Over a dozen minutes were spent ensuring the game functions without crashing too many times!</p>
-        </div>
-        <div class="col-md-5">
-          <img class="featurette-image img-responsive" src="img/screen3.jpg" alt="" />
-        </div>
+      <div class="spec reveal">
+        <h3>Recommended</h3>
+        <dl>
+          <dt>OS</dt><dd>Same as minimum</dd>
+          <dt>Processor</dt><dd>A faster yes</dd>
+          <dt>Memory</dt><dd>More</dd>
+          <dt>Graphics</dt><dd>Bigger pixels (a TV)</dd>
+          <dt>Storage</dt><dd>Still none</dd>
+          <dt>Patience</dt><dd>All of it</dd>
+        </dl>
       </div>
+    </div>
+  </div>
+</section>
 
-      <hr class="featurette-divider">
+<section id="faq">
+  <div class="wrap faq">
+    <span class="kicker pixel">FAQ</span>
+    <h2 class="reveal">Questions nobody asked</h2>
+    <details><summary>Is it really free?</summary><p>Yes. We surveyed what people would pay for it, and this was the answer.</p></details>
+    <details><summary>How long is it?</summary><p>About as long as it takes you. Shorter if you're good. We have not met anyone who is good.</p></details>
+    <details><summary>Can I save my game?</summary><p>No. Play it in one sitting, the way the ancients did.</p></details>
+    <details><summary>Who are the bosses?</summary><p>Nice try.</p></details>
+    <details><summary>Who made this?</summary><p>Monkeys &amp; Monkeys: a few brothers with no game experience and far too much free time.</p></details>
+    <details><summary>Is Matt okay?</summary><p>We don't know. We have stopped asking.</p></details>
+  </div>
+</section>
 
-      <!-- /END THE FEATURETTES -->
+<section class="final">
+  <div class="wrap">
+    <img src="promo/matt-head.png" alt="">
+    <h2>Press Start.<br>Regret Later.</h2>
+    <p class="intro">No download. No account. No refunds, mostly because there's nothing to refund.</p>
+    <a class="btn" href="play.html">&#9654; Play Matt's Mattical Quest</a>
+    <div>
+      <div class="rating"><b>M</b><span>Rated M for Matt<br>Mild peril, mild tuba</span></div>
+    </div>
+  </div>
+</section>
 
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Monkeys &amp; Monkeys. Formerly Monkey Butt Studios.</p>
+    <p><a href="play.html">Play</a> &nbsp;&middot;&nbsp; <a href="mattlaunch.html">Matt Launch (2013)</a> &nbsp;&middot;&nbsp; <a href="#top">Back to top</a></p>
+  </div>
+</footer>
 
-      <!-- FOOTER -->
-      <footer>
-        <p class="pull-right"><a href="#">Back to top</a></p>
-        <p>&copy; 2013 Monkey Butt Studios
-      </footer>
+<div class="toast" id="toast" role="status">There is no trailer. We spent the budget on the tuba.</div>
 
-    </div><!-- /.container -->
+<script>
+  // Repeat the quotes once so the marquee loops without a gap.
+  const track = document.getElementById('track');
+  track.innerHTML += track.innerHTML;
 
+  const toast = document.getElementById('toast');
+  document.getElementById('trailer').addEventListener('click', () => {
+    toast.classList.add('show');
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => toast.classList.remove('show'), 3200);
+  });
 
-    <!-- Bootstrap core JavaScript
-    ================================================== -->
-    <!-- Placed at the end of the document so the pages load faster -->
-    <script src="https://code.jquery.com/jquery-1.10.2.min.js"></script>
-    <script src="js/bootstrap.min.js"></script>
-    <script src="js/holder.js"></script>
-  </body>
+  const seen = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('seen'); seen.unobserve(e.target); }
+  }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => seen.observe(el));
+</script>
+</body>
 </html>

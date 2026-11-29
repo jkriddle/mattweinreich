@@ -1,0 +1,27 @@
+{
+  "basement": {
+    "picture": "popups/bobby-hill.png",
+    "scale": 2,
+    "every": [900, 1800],
+    "bossEvery": [240, 420],
+    "slide": 8,
+    "stay": 60,
+    "bossFirst": 2,
+    "clips": [
+      { "file": "sounds/popups/bobby-hill/bobby-hill-01.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-02.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-03.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-04.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-05.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-06.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-07.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-08.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-09.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-10.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-11.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-12.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-13.mp3", "volume": 0.9 },
+      { "file": "sounds/popups/bobby-hill/bobby-hill-14.mp3", "volume": 0.9 }
+    ]
+  }
+}
