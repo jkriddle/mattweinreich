@@ -35,9 +35,9 @@
       font-size: 18px;
       line-height: 1.55;
       overflow-x: hidden;
-      cursor: url(promo/cursor.png) 24 24, auto;
+      cursor: url(promo/cursor.png) 2 2, auto;
     }
-    a, button, summary, .clickable { cursor: url(promo/cursor-hover.png) 28 28, pointer; }
+    a, button, summary, .clickable { cursor: url(promo/cursor-hover.png) 2 2, pointer; }
     img, video { display: block; max-width: 100%; }
 
     /* Film grain over everything, for that expensive look we could not afford. */
@@ -187,15 +187,27 @@
       content: ''; position: absolute; inset: -30px; filter: blur(22px) saturate(1.4);
       background: url(promo/title-poster.jpg) var(--pos, center) / 260% auto;
     }
-    .stamp {
-      position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px;
+    .banana {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 150px; line-height: 1; transform: rotate(var(--tilt, 0deg));
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .55));
+      transition: transform .4s cubic-bezier(.2, .9, .3, 1.4);
     }
-    .stamp b {
-      font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--pink);
-      border: 4px solid var(--pink); border-radius: 8px; padding: 6px 14px; transform: rotate(-8deg);
-      background: rgba(20, 11, 38, .55);
+    .shot:hover .banana { transform: rotate(var(--tilt, 0deg)) scale(1.12); }
+
+    /* Corporate history: dense on purpose. */
+    .history .wrap { max-width: 980px; }
+    .history .box {
+      border-radius: 24px; padding: 40px; background: var(--cream); color: #2a1f3d;
+      box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
     }
-    .shot figcaption { position: absolute; left: 16px; bottom: 14px; font-size: 14px; color: var(--cream); text-shadow: 0 2px 6px #000; }
+    .history .box h3 { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--night); margin-bottom: 6px; }
+    .history .box .sub { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: #8a7aa6; margin-bottom: 22px; }
+    .history .box p { font-family: Georgia, 'Times New Roman', serif; font-size: 14.5px; line-height: 1.65; text-align: justify; margin-bottom: 14px; }
+    .history .box sup { color: var(--sunset); font-weight: 700; }
+    .history .notes { border-top: 1px solid #d8cdb8; margin-top: 22px; padding-top: 16px; }
+    .history .notes p { font-size: 11.5px; line-height: 1.5; color: #6d6080; margin-bottom: 8px; }
+    .history .simple { margin-top: 22px; font-family: var(--display); font-size: 16px; color: var(--pink); }
 
     .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .spec { border-radius: 24px; padding: 34px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); }
@@ -204,13 +216,6 @@
     .spec dt { color: var(--muted); font-size: 15px; }
     .spec dd { font-weight: 600; }
 
-    .faq { max-width: 820px; }
-    details { border-bottom: 1px solid rgba(255, 255, 255, .1); padding: 22px 0; }
-    summary { list-style: none; display: flex; justify-content: space-between; gap: 20px; font-weight: 800; font-size: 21px; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; font-family: var(--display); color: var(--gold); transition: transform .25s; }
-    details[open] summary::after { transform: rotate(45deg); }
-    details p { color: var(--muted); margin-top: 12px; max-width: 40em; }
 
     .final { text-align: center; position: relative; isolation: isolate; }
     .final::before {
@@ -271,7 +276,7 @@
       <li><a href="#features">Features</a></li>
       <li><a href="#screenshots">Screenshots</a></li>
       <li><a href="#specs">Specs</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#history">History</a></li>
     </ul>
     <a class="btn small" href="play.html">Play Now</a>
   </div>
@@ -283,7 +288,7 @@
       <div class="eyebrow pixel"><span class="dot"></span> Out now. Sorry.</div>
       <h1>Matt's Mattical Quest</h1>
       <p class="subtitle">The Search for the Lost Radar Plans of Tubba Flubba Monkeys Incorporated</p>
-      <p class="lede">The long-awaited sequel to <a href="mattlaunch.html" style="color:var(--cream)">Matt Launch</a>. Thirteen years in development. Most of those years were spent not developing it. Now playable in your browser, whether you asked for it or not.</p>
+      <p class="lede">The long-awaited sequel to <a href="mattlaunch.html" style="color:var(--cream)">Matt Launch</a>. Thirteen years in development. Most of those years were spent not developing it.</p>
       <div class="ctas">
         <a class="btn" href="play.html">&#9654; Play Free*</a>
         <button class="btn ghost" id="trailer">Watch Trailer</button>
@@ -303,11 +308,12 @@
 <div class="press" aria-label="Reviews">
   <div class="track" id="track">
     <div class="quote"><q>I played it so you don't have to. Please don't.</q><span>Gamer Monthly Weekly</span></div>
-    <div class="quote"><span class="stars">&#9733;&#9734;&#9734;&#9734;&#9734;</span><q>One star, and that star is for effort.</q><span>A Guy Named Doug</span></div>
+    <div class="quote"><span class="stars">&#9733;&#9734;&#9734;&#9734;&#9734;</span><q>One star, and that star is for effort.</q><span>Doug</span></div>
     <div class="quote"><q>It runs in a browser. That's the nicest thing I can say.</q><span>The Internet Daily Times</span></div>
-    <div class="quote"><q>My son made me play this.</q><span>Somebody's Mom</span></div>
+    <div class="quote"><q>Meh.</q><span>Wyatt</span></div>
     <div class="quote"><q>Technically a video game.</q><span>Video Game Facts Quarterly</span></div>
     <div class="quote"><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><q>Five stars. I am Matt.</q><span>Matt</span></div>
+    <div class="quote"><span class="stars">&#9733;&#9734;&#9734;&#9734;&#9734;</span><q>One star. Highly inaccurate of the incredible intelligence and charisma of Matt.</q><span>Matt W.</span></div>
     <div class="quote"><q>Worse than the first one, somehow.</q><span>Uncle Steve's Review Corner</span></div>
   </div>
 </div>
@@ -315,38 +321,27 @@
 <section id="features">
   <div class="wrap">
     <span class="kicker pixel">Features</span>
-    <h2 class="reveal">Everything you could want.<br>Within reason.</h2>
-    <p class="intro reveal">We put in every feature our two weekends allowed. Then we found a third weekend.</p>
+    <h2 class="reveal">A playable game.</h2>
     <div class="bento">
       <article class="card hot c2 reveal">
         <div class="num">5</div>
         <h3>Whole Levels</h3>
-        <p>That is one more than four. We had an accountant check.</p>
+        <p>That is one more than four.</p>
       </article>
       <article class="card c4 reveal">
-        <div class="icon">&#128081;</div>
-        <h3>Bosses. Real ones.</h3>
-        <p>There are bosses. We can't tell you who they are. Our lawyers advised against it, and we don't even have lawyers. You'll know them when they hit you.</p>
+        <div class="icon">&#128027;</div>
+        <h3>True 2D action.</h3>
+        <p>Memory leaks, bugs and high CPU usage included.</p>
       </article>
       <article class="card c3 reveal">
         <div class="icon">&#127918;</div>
         <h3>Plays on Anything</h3>
-        <p>Controller, keyboard or your phone. Your fridge too, if it has a browser. We did not test the fridge.</p>
+        <p>Controller, keyboard or your phone. Tested on one of them.</p>
       </article>
-      <article class="card c3 reveal">
-        <div class="icon">&#9854;&#65039;</div>
-        <h3>Unlimited Continues</h3>
-        <p>We have seen you play. This felt like the kind thing to do.</p>
-      </article>
-      <article class="card c4 reveal">
-        <div class="icon">&#128126;</div>
-        <h3>Authentic 8-Bit Feel</h3>
-        <p>Like the classic games you loved as a kid, except we made it. Every pixel placed by hand, or by something with hands, or by something that has heard of hands.</p>
-      </article>
-      <article class="card hot c2 reveal">
+      <article class="card hot c3 reveal">
         <div class="num">1</div>
         <h3>Story</h3>
-        <p>It has a beginning, a middle and an end. In that order, mostly.</p>
+        <p>It has a beginning, a middle, and an end. That's progress from the first game!</p>
       </article>
     </div>
   </div>
@@ -358,11 +353,11 @@
   <div class="wrap">
     <span class="kicker pixel">Screenshots</span>
     <h2 class="reveal">See it for yourself.<br>Actually, don't.</h2>
-    <p class="intro reveal">Our marketing team reviewed the screenshots and asked us to hold them back. Some for spoilers. Most for our reputation.</p>
+    <p class="intro reveal">Our marketing team reviewed the screenshots and asked us to hold them back. Our marketing team is a monkey.</p>
     <div class="shots">
-      <figure class="shot reveal" style="--pos: 20% 70%"><div class="stamp"><b>Spoilers</b></div><figcaption>Level 2, probably</figcaption></figure>
-      <figure class="shot reveal" style="--pos: 55% 40%"><div class="stamp"><b>Classified</b></div><figcaption>Someone you will not expect</figcaption></figure>
-      <figure class="shot reveal" style="--pos: 85% 80%"><div class="stamp"><b>Too Much</b></div><figcaption>We regret this one</figcaption></figure>
+      <figure class="shot reveal" style="--pos: 20% 70%; --tilt: -14deg"><div class="banana" aria-label="Banana">&#127820;</div></figure>
+      <figure class="shot reveal" style="--pos: 55% 40%; --tilt: 22deg"><div class="banana" aria-label="Banana">&#127820;</div></figure>
+      <figure class="shot reveal" style="--pos: 85% 80%; --tilt: -32deg"><div class="banana" aria-label="Banana">&#127820;</div></figure>
     </div>
   </div>
 </section>
@@ -376,6 +371,27 @@
       <p>The game critics called "absolutely terrible." We took that personally, and then took thirteen years. Monkeys &amp; Monkeys was formerly known as Monkey Butt Studios. We grew up. A little.</p>
     </div>
     <a class="btn ghost" href="mattlaunch.html">Visit the Classic</a>
+  </div>
+</section>
+
+<section id="history" class="history">
+  <div class="wrap">
+    <span class="kicker pixel">Corporate History</span>
+    <h2 class="reveal">Who we are, legally.</h2>
+    <div class="box reveal">
+      <h3>Monkey Butt Studios, LLC &rarr; Monkeys &amp; Monkeys Holdings, Inc.</h3>
+      <p class="sub">Summary of the transaction, as filed. Abridged. Not abridged enough.</p>
+      <p>In Q3 of fiscal year 2019, Monkey Butt Studios, LLC (the &ldquo;Company&rdquo;), having exhausted the proceeds of its pre-seed round (comprised entirely of birthday money), entered into a non-binding term sheet with Banana Stand Ventures Fund II, L.P. (&ldquo;BSV&rdquo;) for a Series A Preferred financing at a pre-money valuation of $4.00, inclusive of an unallocated option pool of fifteen percent (15%) on a fully diluted, post-money basis.<sup>1</sup> The term sheet provided for a 3x participating liquidation preference, senior to all outstanding SAFEs, which had been issued with a valuation cap of &ldquo;one sandwich&rdquo; and a discount rate the founders could not later recall.</p>
+      <p>Concurrently, and in contemplation of a strategic roll-up, BSV caused its portfolio company Monkeys Incorporated (&ldquo;MI&rdquo;) to form a wholly owned Delaware subsidiary, Tubba Flubba Merger Sub, Inc. (&ldquo;Merger Sub&rdquo;), for the sole purpose of effecting a reverse triangular merger whereby Merger Sub would merge with and into the Company, with the Company surviving as a wholly owned subsidiary of MI. Following conversion of the LLC to a C corporation pursuant to Section 266 of the Delaware General Corporation Law, each outstanding membership unit was exchanged for 0.0004 shares of MI Common Stock, subject to a full-ratchet anti-dilution adjustment, a four-year vesting schedule with a one-year cliff, and double-trigger acceleration upon a Change of Control (as defined, circularly, in Exhibit C).<sup>2</sup></p>
+      <p>Prior to closing, a material adverse change (the founders discovered the game had bugs) triggered a renegotiation resulting in a down round at a valuation of $3.50, a pay-to-play provision requiring all existing holders to participate pro rata or be converted to common, and a cramdown that reduced the founders&rsquo; aggregate fully diluted ownership to slightly less than one monkey. BSV further secured two of three board seats, protective provisions over any amendment to the Company&rsquo;s Certificate of Incorporation, drag-along rights exercisable upon the approval of a majority of the Preferred, and a right of first refusal and co-sale over any transfer of shares, including transfers by text message.<sup>3</sup></p>
+      <p>Upon the effective time, MI and the surviving Company were consolidated under a newly formed parent, Monkeys &amp; Monkeys Holdings, Inc., a Delaware corporation with a Cayman Islands blocker entity for reasons no one has explained, which assumed all outstanding obligations, warrants, convertible notes and the tuba. The Company now operates as Monkeys &amp; Monkeys, a doing-business-as of a subsidiary of a holding company of a fund whose limited partners are, upon information and belief, also monkeys.</p>
+      <div class="notes">
+        <p>1. Pre-money valuation was determined by the 409A independent appraiser, who was the founders&rsquo; mother.</p>
+        <p>2. Exhibit C defines &ldquo;Change of Control&rdquo; as any event constituting a Change of Control.</p>
+        <p>3. Including transfers attempted by sending a picture of a stock certificate drawn in crayon.</p>
+      </div>
+      <p class="simple">In short: same people, more monkeys.</p>
+    </div>
   </div>
 </section>
 
@@ -411,27 +427,13 @@
   </div>
 </section>
 
-<section id="faq">
-  <div class="wrap faq">
-    <span class="kicker pixel">FAQ</span>
-    <h2 class="reveal">Questions nobody asked</h2>
-    <details><summary>Is it really free?</summary><p>Yes. We surveyed what people would pay for it, and this was the answer.</p></details>
-    <details><summary>How long is it?</summary><p>About as long as it takes you. Shorter if you're good. We have not met anyone who is good.</p></details>
-    <details><summary>Can I save my game?</summary><p>No. Play it in one sitting, the way the ancients did.</p></details>
-    <details><summary>Who are the bosses?</summary><p>Nice try.</p></details>
-    <details><summary>Who made this?</summary><p>Monkeys &amp; Monkeys: a few brothers with no game experience and far too much free time.</p></details>
-    <details><summary>Is Matt okay?</summary><p>We don't know. We have stopped asking.</p></details>
-  </div>
-</section>
-
 <section class="final">
   <div class="wrap">
     <img src="promo/matt-head.png" alt="">
-    <h2>Press Start.<br>Regret Later.</h2>
-    <p class="intro">No download. No account. No refunds, mostly because there's nothing to refund.</p>
+    <h2>Press Start.</h2>
     <a class="btn" href="play.html">&#9654; Play Matt's Mattical Quest</a>
     <div>
-      <div class="rating"><b>M</b><span>Rated M for Matt<br>Mild peril, mild tuba</span></div>
+      <div class="rating"><b>M</b><span>Rated M<br>for Matt</span></div>
     </div>
   </div>
 </section>
