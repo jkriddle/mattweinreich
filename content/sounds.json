@@ -1,6 +1,6 @@
 {
   "sfx": {
-    "jump": { "files": ["sounds/sfx/jump-1.mp3", "sounds/sfx/jump-2.mp3", "sounds/sfx/jump-3.mp3", "sounds/sfx/jump-4.mp3"], "volume": 0.35 },
+    "jump": { "file": "sounds/sfx/jump.mp3", "volume": 0.5 },
     "throw": { "file": "sounds/sfx/throw.mp3", "volume": 0.4 },
     "onion-hit": { "file": "sounds/sfx/onion-hit.mp3", "volume": 0.6 },
     "matt-hurt": { "files": ["sounds/sfx/matt-hurt-1.mp3", "sounds/sfx/matt-hurt-2.mp3", "sounds/sfx/matt-hurt-3.mp3", "sounds/sfx/matt-hurt-4.mp3"], "volume": 0.48 },
